@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.9'
+      # The runner image's python3 is enough: the CLI is stdlib-only.
+      - name: python3 answers
+        run: python3 --version
       - name: SKILL.md has name and description front matter
         run: |
           head -1 skills/linktofur-open-api/SKILL.md | grep -qx -- '---'
