@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: SKILL.md has name and description front matter
+        run: |
+          head -1 skills/linktofur-open-api/SKILL.md | grep -qx -- '---'
+          grep -q '^name: linktofur-open-api$' skills/linktofur-open-api/SKILL.md
+          grep -q '^description: ' skills/linktofur-open-api/SKILL.md
+      - name: CLI answers --help
+        run: python3 skills/linktofur-open-api/scripts/l2f.py --help
+      - name: CLI against a local stub
+        run: python3 -W error::ResourceWarning skills/linktofur-open-api/evals/test_l2f.py

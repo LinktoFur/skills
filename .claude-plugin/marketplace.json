@@ -1,0 +1,14 @@
+{
+  "name": "linktofur",
+  "owner": { "name": "LinktoFur" },
+  "metadata": { "description": "Agent skills for LinktoFur (兽迷互联)." },
+  "plugins": [
+    {
+      "name": "linktofur-open-api",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Search LinktoFur groups and read your own groups, team and join applications with a LinktoFur API key.",
+      "author": { "name": "LinktoFur" }
+    }
+  ]
+}
