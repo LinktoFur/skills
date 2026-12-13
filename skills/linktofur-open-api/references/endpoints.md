@@ -33,7 +33,7 @@ Query parameters:
 - `results[]`: `url`, `name`, `scale` always; `schoolOrRegionName` and `region` for `SCHOOL`; `subtitle` (「XX地区联合群」) for `REGION`.
 - `mode`: `keyword` or `coverage`. `fallback?`: `no-match` (keyword not in the region tree) or `no-groups` (node found, no group covers it).
 - `coverage?` (only for `type=REGION`): `hitNode?` `{slug, label, path: [{slug, label}]}`, `groups: [{level, distance, slug, label, items: [result]}]`. `level` is `exact`, `ancestor`, `descendant` or `keyword`; `distance` counts tree steps from the hit node.
-- `scale` is a size band (e.g. 小型组织 / 中型组织 / 大型组织), never an exact member count.
+- `scale` is a size band, from groups' number of menbers (e.g. 0-30人，小型组织 /30-70人，中型组织 /70人+， 大型组织), never an exact member count.
 
 ## `GET /users/me` — scope `account:read`
 
@@ -75,7 +75,7 @@ Groups where the key owner is the owner or a team member (site admins: every gro
 | `hasPendingChanges`, `pendingChanges` | Edits waiting for review, keyed by field name |
 | `pendingAvatarUrl`, `avatarHash?`, `avatarUrl` | Avatar URLs (`pendingAvatarUrl` may be a data URL) |
 | `isContactPublic`, `isAcceptingApplications`, `isIndexable` | Flags |
-| `createdAt`, `ownerUserId?` | |
+| `createdAt`, `ownerUserId?` | createdAt: Timestamp. Should be converted to the time in user's timezone. 下文同。 |
 | `ownerName?`, `coverageTags?` | Site admins only |
 
 ## `GET /groups/{groupId}` — no key
